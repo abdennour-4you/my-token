@@ -3,54 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إضافة التوكن إلى MetaMask</title>
+
+    <title>إضافة التوكن</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h2>توكن USDT</h2>
+    <h2>إضافة التوكن إلى MetaMask</h2>
+
+    <button onclick="openMetaMask()">
+        فتح الموقع في MetaMask
+    </button>
+
+    <br>
 
     <button onclick="addToken()">
         إضافة التوكن إلى MetaMask
     </button>
 
     <script>
+
+        // ضع هنا رابط موقعك الحقيقي
+        const siteUrl = "https://abdennour-4you.github.io/my-token/";
+
+        function openMetaMask() {
+
+            const metamaskUrl =
+                "https://metamask.app.link/dapp/" +
+                siteUrl.replace(/^https?:\/\//, "");
+
+            window.location.href = metamaskUrl;
+        }
+
+
         async function addToken() {
 
             if (!window.ethereum) {
-                alert("MetaMask غير موجودة. افتح الصفحة من متصفح يحتوي على MetaMask.");
+
+                alert(
+                    "افتح الموقع داخل MetaMask أو استخدم متصفح يدعم MetaMask."
+                );
+
                 return;
             }
 
             try {
 
-                const wasAdded = await window.ethereum.request({
-                    method: 'wallet_watchAsset',
-                    params: {
-                        type: 'ERC20',
+                const wasAdded =
+                    await window.ethereum.request({
 
-                        options: {
-                            address: '0xa68b65C42a247d4D7797644Ddf5E9308238BDf87',
-                            symbol: 'USDT',
-                            decimals: 6,
-                            image: 'https://i.ibb.co/1Gqf4L40/USDT-Logo.png'
+                        method: "wallet_watchAsset",
+
+                        params: {
+
+                            type: "ERC20",
+
+                            options: {
+
+                                address:
+                                "0xa68b65C42a247d4D7797644Ddf5E9308238BDf87",
+
+                                symbol: "USDT",
+
+                                decimals: 6,
+
+                                image:
+                                "https://i.ibb.co/1Gqf4L40/USDT-Logo.png"
+                            }
                         }
-                    }
-                });
+                    });
 
                 if (wasAdded) {
-                    alert("تمت إضافة التوكن إلى MetaMask");
+
+                    alert("تمت إضافة التوكن بنجاح");
+
                 } else {
+
                     alert("لم تتم إضافة التوكن");
+
                 }
 
             } catch (error) {
 
                 console.error(error);
-                alert("حدث خطأ أثناء إضافة التوكن");
 
+                alert("حدث خطأ أثناء إضافة التوكن");
             }
         }
+
     </script>
 
 </body>
